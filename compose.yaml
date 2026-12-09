@@ -77,6 +77,19 @@ services:
     depends_on:
       - rabbitmq
 
+  frontend:
+    build: ./frontend
+    image: frontend
+    container_name: frontend
+    ports:
+      - "80:80" #-p 80:80
+    depends_on:
+      - catalogue
+      - user
+      - cart
+      - shipping
+      - payment
+
 # docker network create roboshop and connected to all components by default
 networks:
   default:
