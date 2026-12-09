@@ -1,32 +1,44 @@
-services: 
+# @format
+
+services:
   mongodb:
     image: mongodb:1.0.0 # docker build -t mongodb:1.0.0 .
-    build: ./mongodb # docker folder is exists in the root folder ./mongodb 
-    container_name: mongodb # container name 
+    build: ./mongodb # docker folder is exists in the root folder ./mongodb
+    container_name: mongodb # container name
 
-  catalogue: 
-    image: catalogue:1.0.0 
-    build: ./catalogue 
-    container_name: catalogue 
-    depends_on: 
-    - mongodb
-  
-  redis: 
+  catalogue:
+    image: catalogue:1.0.0
+    build: ./catalogue
+    container_name: catalogue
+    depends_on:
+      - mongodb
+
+  redis:
     container_name: redis
     image: redis:7.4.12
-  
-  user: 
-    image: user:1.0.0 
-    build: ./user 
-    container_name: user 
-    depends_on:
-    - redis 
-    - mongodb
-     
 
-# docker network create roboshop and connected to all components by default 
+  user:
+    image: user:1.0.0
+    build: ./user
+    container_name: user
+    depends_on:
+      - redis
+      - mongodb
+
+  cart:
+    image: cart:1.0.0
+    build: ./cart
+    container_name: cart
+    environment:
+      REDIS_HOST: "redis"
+      CATALOGUE_HOST: "catalogue"
+      CATALOGUE_PORT: "8080"
+    # depends_on:
+    #   - redis
+    #   - catalogue
+
+# docker network create roboshop and connected to all components by default
 networks:
   default:
     driver: bridge
-    name: roboshop 
-     
+    name: roboshop
