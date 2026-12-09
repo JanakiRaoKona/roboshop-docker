@@ -54,6 +54,27 @@ services:
       DB_PASSWORD: "RoboShop@1"
     depends_on:
       - mysql
+  rabbitmq:
+    image: rabbitmq:3.13
+    container_name: rabbitmq
+    environement:
+      RABBITMQ_DEFAULT_USER: roboshop
+      env RABBITMQ_DEFAULT_PASS: roboshop123
+
+  payment:
+    build: ./payment
+    container_name: payment
+    image: payment:1.0.0
+    environment:
+      CART_HOST: "cart"
+      CART_PORT: "8080"
+      USER_HOST: "user"
+      USER_PORT: "8080"
+      AMQP_HOST: "rabbitmq"
+      AMQP_USER: "roboshop"
+      AMQP_PASS: "roboshop123"
+    depends_on:
+      - rabbitmq
 
 # docker network create roboshop and connected to all components by default
 networks:
