@@ -1,4 +1,4 @@
-FROM nginx:2.16
+FROM nginx:1.26
 RUN rm -rf /usr/share/nginx/html/*
 RUN rm -rf /etc/nginx/nginx.conf
 RUN rm -rf /etc/nginx/conf.d/default.conf
