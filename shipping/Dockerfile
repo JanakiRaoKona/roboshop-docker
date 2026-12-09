@@ -4,4 +4,4 @@ COPY pom.xml .
 COPY src ./src
 RUN mvn clean package
 RUN mv target/shipping.jar shipping.jar
-# CMD ["java", "-jar" , "shipping.jar"]
+CMD ["java", "-jar" , "shipping.jar"]
