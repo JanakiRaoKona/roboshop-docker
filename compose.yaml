@@ -11,7 +11,7 @@ services:
     build: ./catalogue
     container_name: catalogue
     depends_on:
-      - mongodb
+    - mongodb
 
   redis:
     container_name: redis
@@ -22,8 +22,8 @@ services:
     build: ./user
     container_name: user
     depends_on:
-      - redis
-      - mongodb
+    - redis
+    - mongodb
 
   cart:
     image: cart:1.0.0
@@ -33,9 +33,7 @@ services:
       REDIS_HOST: "redis"
       CATALOGUE_HOST: "catalogue"
       CATALOGUE_PORT: "8080"
-    # depends_on:
-    #   - redis
-    #   - catalogue
+  
   mysql:
     build: ./mysql
     image: mysql:1.0.0
@@ -53,7 +51,7 @@ services:
       DB_USER: "shipping"
       DB_PASSWORD: "RoboShop@1"
     depends_on:
-      - mysql
+    - mysql
 
   rabbitmq:
     image: rabbitmq:3.13
@@ -75,20 +73,20 @@ services:
       AMQP_USER: "roboshop"
       AMQP_PASS: "roboshop123"
     depends_on:
-      - rabbitmq
+    - rabbitmq
 
   frontend:
     build: ./frontend
     image: frontend
     container_name: frontend
     ports:
-      - "80:80" #-p 80:80
+    - "80:80" #-p 80:80
     depends_on:
-      - catalogue
-      - user
-      - cart
-      - shipping
-      - payment
+    - catalogue
+    - user
+    - cart
+    - shipping
+    - payment
 
 # docker network create roboshop and connected to all components by default
 networks:
