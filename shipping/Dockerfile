@@ -1,8 +1,28 @@
-FROM maven:3.10.2-eclipse-temurin-25
-EXPOSE 8080 
+FROM maven:3.10.2-eclipse-temurin-25 AS builder
 WORKDIR /app 
 COPY pom.xml .
 COPY src ./src
 RUN mvn clean package
 RUN mv target/shipping.jar shipping.jar
+
+FROM eclipse-temurin:25-jre-alpine
+EXPOSE 8080
+WORKDIR /app
+RUN addgroup -S roboshop && adduser -S roboshop -G roboshop
+
+COPY --from=builder --chown=roboshop:roboshop /app/shipping.jar /app/shipping.jar
+USER roboshop
 CMD ["java", "-jar" , "shipping.jar"]
+
+
+
+
+
+# FROM maven:3.10.2-eclipse-temurin-25
+# EXPOSE 8080 
+# WORKDIR /app 
+# COPY pom.xml .
+# COPY src ./src
+# RUN mvn clean package
+# RUN mv target/shipping.jar shipping.jar
+# CMD ["java", "-jar" , "shipping.jar"]
