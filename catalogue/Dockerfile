@@ -2,8 +2,8 @@
 FROM node:24.24.0-alpine3.24 AS builder 
 # create /app  directory and move inside /app
 WORKDIR /app
-COPY package.json ./
-COPY server.js ./
+COPY package.json *.js ./
+# COPY server.js ./
 # in this stage /app dir creates node_modules 
 RUN npm install 
 
