@@ -2,14 +2,14 @@
 
 services:
   mongodb:
-    image: mongodb:1.0.0 # docker build -t mongodb:1.0.0 .
+    image: janakiraodevops/mongodb:1.0.0 # docker build -t mongodb:1.0.0 .
     build: ./mongodb # docker folder is exists in the root folder ./mongodb
     container_name: mongodb # container name
     volumes:
       - mongodb-data: /data/db
 
   catalogue:
-    image: catalogue:1.0.0
+    image: janakiraodevops/catalogue:1.0.0
     build: ./catalogue
     container_name: catalogue
     depends_on:
@@ -22,7 +22,7 @@ services:
       - redis-data: /data
 
   user:
-    image: user:1.0.0
+    image: janakiraodevops/user:1.0.0
     build: ./user
     container_name: user
     depends_on:
@@ -30,7 +30,7 @@ services:
       - mongodb
 
   cart:
-    image: cart:1.0.0
+    image: janakiraodevops/cart:1.0.0
     build: ./cart
     container_name: cart
     environment:
@@ -40,7 +40,7 @@ services:
 
   mysql:
     build: ./mysql
-    image: mysql:1.0.0
+    image: janakiraodevops/mysql:1.0.0
     container_name: mysql
     environment:
       MYSQL_ROOT_PASSWORD: "RoboShop@1"
@@ -50,7 +50,7 @@ services:
   shipping:
     build: ./shipping
     container_name: shipping
-    image: shipping:1.0.0
+    image: janakiraodevops/shipping:1.0.0
     environment:
       CART_ENDPOINT: "cart:8080"
       DB_HOST: "mysql"
@@ -71,7 +71,7 @@ services:
   payment:
     build: ./payment
     container_name: payment
-    image: payment:1.0.0
+    image: janakiraodevops/payment:1.0.0
     environment:
       CART_HOST: "cart"
       CART_PORT: "8080"
@@ -85,7 +85,7 @@ services:
 
   frontend:
     build: ./frontend
-    image: frontend
+    image: janakiraodevops/frontend # docker build -t janakiraodevops/mongodb:1.0.0 .
     container_name: frontend
     ports:
       - "80:80" #-p 80:80
