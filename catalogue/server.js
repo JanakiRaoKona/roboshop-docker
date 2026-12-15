@@ -4,7 +4,7 @@ import { MongoClient } from 'mongodb';
 import pino from 'pino';
 import pinoHttp from 'pino-http';
 import promClient from 'prom-client';
-
+// just testing docker layers 
 const PORT = process.env.CATALOGUE_SERVER_PORT || 8080;
 const MONGO_URL = process.env.MONGO_URL || 'mongodb://mongodb:27017/catalogue';
 // optional artificial delay (ms) on product lookups, handy for latency demos
