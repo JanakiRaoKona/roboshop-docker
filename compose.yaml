@@ -6,7 +6,7 @@ services:
     build: ./mongodb # docker folder is exists in the root folder ./mongodb
     container_name: mongodb # container name
     volumes:
-      - mongodb-data: /data/db
+      - mongodb-data:/data/db
 
   catalogue:
     image: janakiraodevops/catalogue:1.0.0
@@ -19,7 +19,7 @@ services:
     container_name: redis
     image: redis:7.4.12
     volumes:
-      - redis-data: /data
+      - redis-data:/data
 
   user:
     image: janakiraodevops/user:1.0.0
@@ -45,7 +45,7 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: "RoboShop@1"
     volumes:
-      - redis-data: /var/lib/mysql
+      - redis-data:/var/lib/mysql
 
   shipping:
     build: ./shipping
@@ -66,7 +66,7 @@ services:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
     volumes:
-      - rabbitmq-data: /var/lib/rabbitmq
+      - rabbitmq-data:/var/lib/rabbitmq
 
   payment:
     build: ./payment
