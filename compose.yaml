@@ -5,6 +5,8 @@ services:
     image: janakiraodevops/mongodb:1.0.0 # docker build -t mongodb:1.0.0 .
     build: ./mongodb # docker folder is exists in the root folder ./mongodb
     container_name: mongodb # container name
+    environment:
+      MONGO_URL: "mongodb://mongodb:27017/catalogue"
     volumes:
       - mongodb-data:/data/db
 

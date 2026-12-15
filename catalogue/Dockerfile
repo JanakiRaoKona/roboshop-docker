@@ -1,17 +1,18 @@
 # best practices 
-FROM node:24.24.0-alpine3.24
-EXPOSE 8080
+FROM node:24.24.0-alpine3.24 As builder 
 # create /app  directory and move inside /app
-
 WORKDIR /app
 COPY package.json ./
 COPY server.js ./
+# in this stage /app dir creates node_modules 
 RUN npm install 
-ENV MONGO_URL="mongodb://mongodb:27017/catalogue"
+
+
+FROM node:24.24.0-alpine3.24
+WORKDIR /app
+COPY --from=builder /app /app 
+EXPOSE 8080
 CMD ["node" , "server.js"]
-
-
-
 
 
 # FROM node:24.23.0
