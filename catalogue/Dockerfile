@@ -1,5 +1,5 @@
 # best practices 
-FROM node:24.24.0-alpine3.24 As builder 
+FROM node:24.24.0-alpine3.24 AS builder 
 # create /app  directory and move inside /app
 WORKDIR /app
 COPY package.json ./
