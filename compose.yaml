@@ -5,25 +5,29 @@ services:
     image: mongodb:1.0.0 # docker build -t mongodb:1.0.0 .
     build: ./mongodb # docker folder is exists in the root folder ./mongodb
     container_name: mongodb # container name
+    volumes:
+      - mongodb-data: /data/db
 
   catalogue:
     image: catalogue:1.0.0
     build: ./catalogue
     container_name: catalogue
     depends_on:
-    - mongodb
+      - mongodb
 
   redis:
     container_name: redis
     image: redis:7.4.12
+    volumes:
+      - redis-data: /data
 
   user:
     image: user:1.0.0
     build: ./user
     container_name: user
     depends_on:
-    - redis
-    - mongodb
+      - redis
+      - mongodb
 
   cart:
     image: cart:1.0.0
@@ -33,13 +37,15 @@ services:
       REDIS_HOST: "redis"
       CATALOGUE_HOST: "catalogue"
       CATALOGUE_PORT: "8080"
-  
+
   mysql:
     build: ./mysql
     image: mysql:1.0.0
     container_name: mysql
     environment:
       MYSQL_ROOT_PASSWORD: "RoboShop@1"
+    volumes:
+      - redis-data: /var/lib/mysql
 
   shipping:
     build: ./shipping
@@ -51,7 +57,7 @@ services:
       DB_USER: "shipping"
       DB_PASSWORD: "RoboShop@1"
     depends_on:
-    - mysql
+      - mysql
 
   rabbitmq:
     image: rabbitmq:3.13
@@ -59,6 +65,8 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
+    volumes:
+      - rabbitmq-data: /var/lib/rabbitmq
 
   payment:
     build: ./payment
@@ -73,23 +81,30 @@ services:
       AMQP_USER: "roboshop"
       AMQP_PASS: "roboshop123"
     depends_on:
-    - rabbitmq
+      - rabbitmq
 
   frontend:
     build: ./frontend
     image: frontend
     container_name: frontend
     ports:
-    - "80:80" #-p 80:80
+      - "80:80" #-p 80:80
     depends_on:
-    - catalogue
-    - user
-    - cart
-    - shipping
-    - payment
+      - catalogue
+      - user
+      - cart
+      - shipping
+      - payment
 
 # docker network create roboshop and connected to all components by default
 networks:
   default:
     driver: bridge
     name: roboshop
+
+# volumes
+volumes:
+  mongodb-data: # docker volume create mongodb-data ---> .yaml  == command
+  redis-data:
+  mysql-data:
+  rabbitmq-data:
