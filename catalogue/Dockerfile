@@ -11,7 +11,7 @@ RUN npm install
 FROM node:24.24.0-alpine3.24
 WORKDIR /app
 EXPOSE 8080
-RUN addgroup -S roboshop && adduser -S roboshop -G roboshop \
+RUN addgroup -S roboshop && adduser -S roboshop -G roboshop && \
     chown -R roboshop:roboshop /app
 # user_name: group_name
 COPY --from=builder /app /app 
