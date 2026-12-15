@@ -13,7 +13,6 @@ WORKDIR /app
 EXPOSE 8080
 RUN addgroup -S roboshop && adduser -S roboshop -G roboshop && \
     chown -R roboshop:roboshop /app
-# user_name: group_name
 COPY --from=builder /app /app 
 USER roboshop
 CMD ["node" , "server.js"]
@@ -22,7 +21,7 @@ CMD ["node" , "server.js"]
 # FROM node:24.23.0
 # EXPOSE 8080
 # # create /app  directory and move inside /app
-
+# # user_name: group_name
 # WORKDIR /app
 # COPY package.json ./
 # COPY server.js ./
